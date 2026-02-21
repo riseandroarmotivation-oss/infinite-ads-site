@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Ads Page</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    header {
+        background: #111;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 24px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .ad-container {
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .ad-box {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: 0.3s ease;
+    }
+
+    .ad-box:hover {
+        transform: scale(1.02);
+    }
+
+    .ad-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #ff3d00;
+    }
+
+    .ad-content {
+        font-size: 14px;
+        color: #333;
+    }
+
+    .fake-button {
+        margin-top: 15px;
+        padding: 10px 15px;
+        background: #ff3d00;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .fake-button:hover {
+        background: #e63600;
+    }
+
+    .loader {
+        text-align: center;
+        padding: 20px;
+        font-weight: bold;
+        color: gray;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    🚨 Ultimate Deals & Sponsored Ads 🚨
+</header>
+
+<div class="ad-container" id="adContainer"></div>
+<div class="loader" id="loader">Loading more ads...</div>
+
+<script>
+    const adContainer = document.getElementById("adContainer");
+    const loader = document.getElementById("loader");
+
+    const adTitles = [
+        "🔥 90% Discount Limited Time!",
+        "💰 Earn $5000 From Home!",
+        "🚀 Boost Your Business Today!",
+        "🎯 Secret Investment Trick Revealed!",
+        "📱 Upgrade Your Phone Now!",
+        "🏋️ Lose 10kg in 7 Days!",
+        "💻 Learn Coding in 30 Days!",
+        "🏠 Buy Your Dream House Now!"
+    ];
+
+    function generateAd() {
+        const ad = document.createElement("div");
+        ad.className = "ad-box";
+
+        const title = document.createElement("div");
+        title.className = "ad-title";
+        title.innerText = adTitles[Math.floor(Math.random() * adTitles.length)];
+
+        const content = document.createElement("div");
+        content.className = "ad-content";
+        content.innerText = "This is a sponsored advertisement. Click below to unlock exclusive benefits and offers tailored just for you.";
+
+        const button = document.createElement("button");
+        button.className = "fake-button";
+        button.innerText = "Click Here";
+
+        ad.appendChild(title);
+        ad.appendChild(content);
+        ad.appendChild(button);
+
+        return ad;
+    }
+
+    function loadAds(count = 10) {
+        for (let i = 0; i < count; i++) {
+            adContainer.appendChild(generateAd());
+        }
+    }
+
+    // Initial load
+    loadAds(20);
+
+    // Infinite scroll logic
+    window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+            loader.style.display = "block";
+            setTimeout(() => {
+                loadAds(15);
+                loader.style.display = "none";
+            }, 500);
+        }
+    });
+</script>
+
+</body>
+</html>
